@@ -1,22 +1,30 @@
 import StatsPanel from "../ui/StatsPanel";
 
-const AdminStats = () => {
+const AdminStats = ({data}) => {
+   if (!data) return null;
+
+  // ✅ DESTRUCTURING HERE
+  const { totalBooks, totalUsers, issuedBooks, pendingReturns ,librarians} = data;
   const adminStats = [
     {
       title: "Total Books",
-      value: 1280,
+      value: totalBooks,
     },
     {
       title: "Books Issued",
-      value: 955,
+      value:issuedBooks,
     },
     {
       title: "Active Users",
-      value: 578,
+      value:totalUsers,
     },
     {
       title: "Librarians",
-      value: 6,
+      value:librarians ,
+    },
+    {
+      title: "PendingReturns",
+      value: pendingReturns ,
     },
   ];
 

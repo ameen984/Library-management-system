@@ -44,10 +44,23 @@ export const bookApi = apislice.injectEndpoints({
         { type: "BOOKS", id },
       ],
     }),
+
+    /* =========================
+       ADD NEW BOOK
+    ========================== */
+    addBook: builder.mutation({
+      query: (formData) => ({
+        url: "/books",
+        method: "POST",
+        body: formData,
+      }),
+      invalidatesTags: [{ type: "BOOKS", id: "LIST" }],
+    }),
   }),
 });
 
 export const {
   useGetBooksQuery,
   useGetBookByIdQuery,
+  useAddBookMutation,
 } = bookApi;

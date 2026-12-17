@@ -5,13 +5,16 @@ import { Provider } from "react-redux";
 import App from "./App.jsx";
 import { store } from "./store.js";
 import { BrowserRouter } from "react-router-dom";
-import  "./services/socket.js";
+import { ToastProvider } from "./components/ui/Toast.jsx";
+import "./services/socket.js";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Provider store={store}>
       <BrowserRouter>
-        <App />
+        <ToastProvider>
+          <App />
+        </ToastProvider>
       </BrowserRouter>
     </Provider>
   </StrictMode>

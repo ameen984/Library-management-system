@@ -6,6 +6,6 @@ export const apislice = createApi({
     baseUrl: "http://localhost:3000/api",
     credentials: "include",
   }),
-  tagTypes: ["BOOKS"],
+  tagTypes: ["BOOKS", "ADMIN_STATS"],
   endpoints: () => ({}),
 });

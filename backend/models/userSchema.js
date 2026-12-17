@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const adminSchema = new mongoose.Schema(
+const userSchema= new mongoose.Schema(
   {
     name: {
       type: String,
@@ -18,12 +18,16 @@ const adminSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["admin"],
-      default: "admin",
+      enum: ["admin","librarian","user"],
+      default: "user",
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
     },
   },
   { timestamps: true }
 );
 
-const adminModel = mongoose.model("admin", adminSchema);
-export default adminModel;
+const userModel = mongoose.model("user", userSchema);
+export default userModel

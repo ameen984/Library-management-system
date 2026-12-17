@@ -4,7 +4,7 @@ import { Outlet } from "react-router-dom";
 const PublicLayout = () => {
   return (
     <>
-      <Navbar></Navbar>
+      <Navbar/>
       <main className="px-8 py-6 min-h-screen bg-gray-50">
         <Outlet />
       </main>

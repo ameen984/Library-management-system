@@ -1,8 +1,14 @@
 import AdminStats from "../../components/admin/AdminStats";
 import RecentActivity from "../../components/admin/RecentActivity";
-import UserTable from "../../components/admin/UserTable";
+import { useGetAdminStatsQuery } from "../../services/adminApi";
 
 const AdminDashboard = () => {
+    const { data, isLoading, isError } = useGetAdminStatsQuery();
+
+  if (isLoading) return <p>Loading stats...</p>;
+  if (isError) return <p>Failed to load stats</p>;
+  console.log("Admin stats from API:", data);
+
   return (
     <div className="space-y-10">
       <div>
@@ -13,15 +19,9 @@ const AdminDashboard = () => {
           System overview and management
         </p>
       </div>
-
-      <AdminStats />
-
-      <div className="grid grid-cols-3 gap-6">
-        <div className="col-span-2">
-          <UserTable />
-        </div>
-        <RecentActivity />
-      </div>
+   
+      <AdminStats data={data} />
+      <RecentActivity />
     </div>
   );
 };
